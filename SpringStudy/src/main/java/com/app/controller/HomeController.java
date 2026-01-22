@@ -14,7 +14,9 @@ public class HomeController {
 
 //--ViewResolver 설정 이후
 		return "home"; 
-		// return "/WEB-INF/views/home.jsp";이지만 ViewResolver로 축약
+		//return "/WEB-INF/views/home.jsp";이지만 ViewResolver로 축약
 		//servlet-context에 있음
+		//String 문자를 리턴 하는게 아니라
+		//View 자원 이름을 리턴하는 것
 	}
 }

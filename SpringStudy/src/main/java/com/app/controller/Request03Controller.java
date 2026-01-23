@@ -6,9 +6,14 @@ import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import com.app.controller.study.quiz01.Quiz01Contoller;
+import com.app.dto.study.ProductRequestForm;
 
 @Controller
 @RequestMapping("/request03")
@@ -120,13 +125,30 @@ public class Request03Controller {
 		
 		return "req/param/param8";
 	}
+	
 	@PostMapping("/param8") //POST 쓰기/저장 데이터 전달 -> 실제 데이터 받고 로직 처리
 	//이름 후보
 	//param8Action
 	//param8process
-	public String param8(Product product) { //dto 객체
+	public String param8(@ModelAttribute ProductRequestForm product) { //dto 객체
+		// 								ProductRequestForm(type 포함됨) type이 없어도 사용 가능 
 		System.out.println("/request03/param8 [POST 요청]");
 		
+		//처리하는 로직
+		System.out.println(product);
+		
+		return "req/param/param8after";
+		
+	}
+	
+	//localhost:8080/request03/param9?itemId=123 X
+	//localhost:8080/request03/param9/123 O
+	@RequestMapping("/param9/{itemId}")
+	public String param9(@PathVariable String itemId) {
+		System.out.println("/request03/param9");
+		System.out.println(itemId);
+		
+		return "req/param/param2";
 	}
 	
 }

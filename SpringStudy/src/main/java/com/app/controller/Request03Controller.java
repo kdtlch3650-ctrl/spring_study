@@ -79,7 +79,7 @@ public class Request03Controller {
 		return "req/param/param2";
 	}
 
-//	required 기본 조건
+//	required 기본 조건 / 필수 인가?에 대한 조건
 	@RequestMapping("/param5") // required = false 생략가능
 	public String param5(@RequestParam String p1, @RequestParam(required = false) String p2) {
 		// localhost:8080/request03/param5?p1=10&p2=20
@@ -92,7 +92,7 @@ public class Request03Controller {
 		return "req/param/param2";
 	}
 
-//	required 기본 조건 기본값
+//	required 기본 조건 기본값(defaultValue) / 필수 인가?에 대한 조건
 	@RequestMapping("/param6") // required = false 생략가능
 	public String param6(@RequestParam String p1,
 			@RequestParam(required = false, defaultValue = "p2Default") String p2) {
@@ -145,7 +145,7 @@ public class Request03Controller {
 	//localhost:8080/request03/param9/123 O
 	@RequestMapping("/param9/{itemId}")
 	public String param9(@PathVariable String itemId) {
-		System.out.println("/request03/param9");
+		System.out.println("/request03/param9/{itemId}");
 		System.out.println(itemId);
 		
 		return "req/param/param2";

@@ -27,6 +27,7 @@ public class Request03Controller {
 
 	@GetMapping("/param1")
 	public String param1(HttpServletRequest request) {
+		//HttpServletRequest HTTP 요청 전체를 담은 객체 (파라미터,헤더,쿠기,세션) 다있음
 		// localhost:8080/request03/param1?msg=hi&page=1&level=5
 
 		System.out.println("/request03/param1");
@@ -71,6 +72,10 @@ public class Request03Controller {
 //	매개변수 받아 사용하기
 	@RequestMapping("/param4")
 	public String param4(@RequestParam String p1, @RequestParam String p2) {
+		// @RequestParam request로 받은것 중 string p1 
+		// String item = request.getParameter("item"); 이것의 매개변수화
+		// p1을 String 타입으로 해주는 효과도 있음
+	
 		// localhost:8080/request03/param4?p1=10&p2=20
 		System.out.println("/request03/param4");
 		System.out.println(p1);

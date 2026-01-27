@@ -33,7 +33,6 @@ public class ViewData01Controller {
 		request.setAttribute("menu", "싸이버거"); // key, value
 
 		return "viewdata/viewData1";
-
 	}
 
 	@GetMapping("/viewData2")
@@ -160,9 +159,9 @@ public class ViewData01Controller {
 
 				model.addAttribute("product", p);
 			}
-
 			return "viewdata/viewData5";
 		}
+		return "viewdata/viewData5";
 	}
 
 }
